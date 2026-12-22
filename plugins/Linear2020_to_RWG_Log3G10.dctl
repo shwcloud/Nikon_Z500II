@@ -1,0 +1,18 @@
+// Scene-linear Rec.2020 RGB (D65, 18% = 0.18) -> REDWideGamutRGB / Log3G10.
+// Decode the camera curve upstream. No tone mapping, legalisation or clipping.
+// Experimental conversion. See docs/COR.md for input requirements.
+__DEVICE__ float encode_log3g10(float value)
+{
+    if (value < -0.01f)
+        return 15.192688599f * (value + 0.01f);
+    return 0.224282f * _log10f(155.975327f * (value + 0.01f) + 1.0f);
+}
+
+__DEVICE__ float3 transform(int p_Width, int p_Height, int p_X, int p_Y,
+                            float p_R, float p_G, float p_B)
+{
+    float r = 0.853263076f * p_R + 0.079694697f * p_G + 0.067042227f * p_B;
+    float g = 0.029375135f * p_R + 0.809195135f * p_G + 0.161429730f * p_B;
+    float b = 0.051575044f * p_R + 0.208096470f * p_G + 0.740328486f * p_B;
+    return make_float3(encode_log3g10(r), encode_log3g10(g), encode_log3g10(b));
+}

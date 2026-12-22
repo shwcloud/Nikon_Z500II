@@ -1,0 +1,25 @@
+# Public tree. Track reviewed code and documentation only.
+*
+!*/
+!/.gitignore
+!/README.md
+!/docs/*.md
+!/scripts/*.py
+!/scripts/*.cjs
+!/simulator/index.html
+!/simulator/app.js
+!/simulator/charts.js
+!/simulator/style.css
+!/monitor/*.c
+!/plugins/*.dctl
+**/.env*
+**/node_modules/
+**/__pycache__/
+**/.venv/
+**/.DS_Store
+/firmware/
+/analysis/
+/material/
+/research/
+/emulator/
+/extracted/

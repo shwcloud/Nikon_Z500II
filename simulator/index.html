@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:; connect-src 'none'">
+<title>Z50II • Cinema Tools</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="screen" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12Q12-4 22 12 12 28 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="keys" viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="3"/><path d="M5 9h.2M9.5 9h.2M14 9h.2M18.5 9h.2M5 12h.2M9.5 12h.2M14 12h.2M18.5 12h.2M8 15h8"/></symbol>
+<symbol id="film" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="2"/><path d="m16 10 6-4v12l-6-4Z"/></symbol>
+<symbol id="prev" viewBox="0 0 24 24"><path d="M5 5v14M19 5 9 12l10 7Z" fill="currentColor"/></symbol>
+<symbol id="start" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z" fill="currentColor"/></symbol>
+<symbol id="stop" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+<symbol id="undo" viewBox="0 0 24 24"><path d="M3 5v6h6M4 10a8.5 8.5 0 1 1 1 8"/></symbol>
+<symbol id="save" viewBox="0 0 24 24"><path d="M3 3h14l4 4v14H3ZM7 3v6h9V3M7 21v-8h10v8"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+</defs></svg>
+<header>
+  <div class="brand"><b><i></i><i></i><i></i></b><strong>Z 50II</strong><h1>Cinema Tools</h1></div>
+  <div class="screens"><button id="lcd"><svg><use href="#screen"/></svg>LCD</button><button id="evf"><svg><use href="#eye"/></svg>EVF</button></div>
+  <button id="help" title="Atalhos e informações (?)" aria-label="Atalhos e informações"><svg><use href="#keys"/></svg><span>Atalhos</span></button>
+</header>
+<main>
+<section aria-label="Monitor da Z50 II" id="stage">
+  <div class="bench">
+    <div class="camera">
+      <div class="shell"></div><div class="texture"></div>
+      <div class="dial left"></div><div class="dial right"></div>
+      <button id="finder" title="Abrir visor eletrônico" aria-label="Ampliar no EVF"><i></i></button>
+      <button class="key" id="fn1" title="False Color (1)">Fn1</button>
+      <button class="key" id="fn2" title="LUT de monitoramento (2)">Fn2</button>
+      <button class="key" id="disp" title="Alternar indicadores (D)">DISP</button>
+      <button class="key" id="info" title="Cinema Tools (I)" aria-label="Menu rápido Cinema Tools">i</button>
+      <div id="pad">
+        <button data-key="ArrowUp" aria-label="Acima">▲</button>
+        <button data-key="ArrowLeft" aria-label="Esquerda">◀</button>
+        <button data-key="ArrowRight" aria-label="Direita">▶</button>
+        <button data-key="ArrowDown" aria-label="Abaixo">▼</button>
+        <button class="key" data-key="Enter">OK</button>
+      </div>
+      <button class="key" id="menu" title="Menu de vídeo (M)">MENU</button>
+      <button class="key" id="playKey" aria-label="Reproduzir ou pausar"><svg><use href="#start"/></svg></button>
+      <div class="light"></div>
+      <div id="monitor">
+        <div class="readout top"><b>M</b><svg><use href="#film"/></svg><span>DEMO</span><span>10-bit</span><span>15 fps</span><span class="push" id="profile"></span><i class="battery"></i></div>
+        <div id="picture">
+          <canvas id="image" width="640" height="360" aria-label="Prévia do clipe"></canvas>
+          <div id="guide" hidden></div>
+          <div id="reticle"></div>
+          <div id="scale" hidden></div>
+          <canvas id="wave" width="320" height="132" hidden aria-label="Waveform do máximo Y10 por bloco"></canvas>
+          <div id="notice" role="status">Abra a pasta completa com JavaScript habilitado.</div>
+        </div>
+        <div class="readout bottom"><span id="mode"></span><span class="push" id="buffer"></span><span id="alerts"></span></div>
+        <div id="quick" hidden></div>
+      </div>
+    </div>
+    <div class="transport">
+      <label class="scene"><svg><use href="#film"/></svg><select id="scene" aria-label="Selecionar cena"><option value="1">Barras</option><option value="0">Rampa</option></select><svg><use href="#down"/></svg></label>
+      <div class="controls"><button id="prevFrame" aria-label="Amostra anterior"><svg><use href="#prev"/></svg></button><button id="play" aria-label="Reproduzir"><svg><use href="#start"/></svg></button><button id="nextFrame" aria-label="Próxima amostra"><svg style="transform:rotate(180deg)"><use href="#prev"/></svg></button></div>
+      <input id="seek" type="range" min="0" max="29" value="0" aria-label="Posição na prévia">
+      <output id="time"></output>
+    </div>
+    <div class="caption"><span>Simulador offline</span><span>Padrões sintéticos</span></div>
+  </div>
+</section>
+<aside>
+  <h2><svg><use href="#film"/></svg>Menu de vídeo</h2>
+  <div id="rows"></div>
+  <div class="actions"><button id="savePreset"><svg><use href="#save"/></svg>Salvar ajuste</button><button id="restore"><svg><use href="#undo"/></svg>Restaurar</button></div>
+  <p id="storage" role="status"></p>
+</aside>
+</main>
+<dialog id="dialog" aria-labelledby="title"><form method="dialog"><button aria-label="Fechar">×</button></form><h2 id="title"></h2><div id="details"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<input hidden type="file" accept=".cube" id="file">
+<script src="charts.js"></script>
+<script src="app.js"></script>
+</body></html>

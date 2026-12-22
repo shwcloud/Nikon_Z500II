@@ -6,6 +6,16 @@ Can a camera operator change the exposure aids in the viewfinder while leaving t
 
 [Try the simulator](#1-try-the-simulator) · [Run the tests](#2-run-the-tests) · [Research phases](docs/PHASES.md) · [Color and DCTL](docs/COLOR.md) · [QEMU guide](docs/QEMU.md) · [Privacy](docs/PRIVACY.md)
 
+## Help with the research
+
+Start with the [contribution guide](CONTRIBUTING.md) or browse the [13 phase reports](docs/PHASES.md). Each report ends with a task and a way to check the result. No camera or firmware is needed.
+
+- **Python** · [Check how small highlights survive preview scaling](docs/phases/09-peaks.md) or [test audio drift](docs/phases/11-reset.md).
+- **Color and display** · [Validate the DCTL on a CPU](docs/phases/05-color.md) or [test waveform independence](docs/phases/12-interface.md).
+- **Emulation** · [Review what ran on the Z6 III and Zf virtual boards](docs/phases/13-boot.md) and the evidence still needed for the Z50 II.
+
+[Report a reproduction or discrepancy](https://github.com/shwcloud/Nikon_Z500II/issues/new?template=research-report.md). Include the phase, revision, commands and expected and observed results.
+
 ## 1. Try the simulator
 
 On GitHub, select **Code → Download ZIP** and extract the archive. Alternatively, clone the repository with Git.
@@ -35,7 +45,7 @@ The menu also includes framing guides and anamorphic desqueeze. The SIM indicato
 
 ## 2. Run the tests
 
-From the repository root, run the six unit tests with Python 3.10 or later. They check the synthetic boot data and validation logic. No camera, compiler or emulator is required.
+From the repository root, run the 13 unit tests with Python 3.10 or later. Seven check video calculations and six check synthetic boot data and validation logic. No camera, compiler or emulator is required.
 
 ```sh
 python3 -B -m unittest discover -s scripts -p 'test_*.py' -v
@@ -45,6 +55,7 @@ The following checks run independently. Choose the ones that match your local to
 
 | Check | Additional requirements | Command or instructions |
 |---|---|---|
+| DCTL neutral values on the host | C99 compiler and math library | [Run the color check](docs/phases/05-color.md#public-check) |
 | Display, shortcuts, settings and simulated touch | Node.js, Playwright available to Node, Chrome | `node scripts/check_simulator.cjs` |
 | ARM64 execution, serial output and snapshot restore | QEMU for AArch64 with TCG, qemu-img | `python3 -B scripts/test_qemu_trace.py` |
 | False Color, zebra and waveform on ARM64 | QEMU for AArch64, Clang targeting AArch64, NumPy | `python3 -B scripts/virt_monitor.py` |

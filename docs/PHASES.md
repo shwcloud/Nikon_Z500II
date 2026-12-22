@@ -1,24 +1,28 @@
 # Research phases
 
-[Home](../README.md) · [QEMU experiments](QEMU.md)
+[Home](../README.md) · [Contribution guide](../CONTRIBUTING.md) · [QEMU experiments](QEMU.md)
 
 The project began with exposure monitoring and expanded to include video processing and virtual CPU startup. This summary separates results from camera footage, which is outside the public distribution, from tests you can repeat with synthetic inputs.
 
+Select a phase to read its report and open task. Start with [peak detection](phases/09-peaks.md) for a Python-only example or [the interface](phases/12-interface.md) for a browser check.
+
+**Reading the evidence** · Lab observations summarize earlier experiments. Public examples use generated inputs and test the specific claims named in each report. A passing arithmetic check leaves the original lab run and camera behavior unverified. The [source guide](QEMU.md#4-find-the-source-files) identifies the board-specific code.
+
 | Phase | Method | Result and limitations |
 |---|---|---|
-| 1. Inventory | Grouped files by camera model and version and checked their SHA-256 hashes before analysis. | The inventory distinguishes revisions that could otherwise be mistaken for the same file. |
-| 2. Package structure | Compared byte ranges across update packages. | Internal region names remain hypotheses. Matching bytes alone cannot establish a function or turn a file offset into a memory address. |
-| 3. Exposure monitor | Processed 10-bit luma on ARM64 and calculated display masks separately. | The generic virtual board reproduces False Color and waveform data. [Repeat the test](QEMU.md#2-validate-the-arm64-exposure-monitor). |
-| 4. Video pipeline | Compared files, metadata and components of the reference emulators. | The evidence for color, Bayer processing and recording leaves the corresponding Z50 II firmware functions unidentified. |
-| 5. Color | Tested an assumed N-Log input transform and converted linear RGB to REDWideGamutRGB with Log3G10. | The [DCTL](COLOR.md) takes linearized input on the host. Camera calibration still requires measurements. |
-| 6. RAW and ProRes | Tested synthetic Bayer samples and studied video file structures. | Converting recorded footage leaves access to unprocessed sensor data unverified. |
-| 7. Virtual board | Separated input, queue and output in virtual RAM. | The z50ii-lab board uses synthetic registers to test a proposed data flow. |
-| 8. Timing | Fed a three-slot queue and compared color output with the monitor on and off. | The test detects dropped frames. Host timing cannot establish EXPEED 7 throughput. |
-| 9. Peak detection | Compared a center sample with the maximum value in each block when reducing resolution. | The maximum preserves isolated highlight warnings but can enlarge the highlighted area. |
-| 10. MOV layout | Calculated audio and video packet positions and compared them with the container tables. | The experiment reproduced the data layout in memory. Video encoding took place separately. |
-| 11. Reset and audio | Tested a virtual reset and assembled HEVC video with PCM audio. | The host encoded the video. The guest assembled the data in virtual RAM. |
-| 12. Interface | Separated profile, exposure, framing and playback controls. | The public simulator generates its patterns locally in the browser, independently of QEMU. |
-| 13. Startup | Compared the exception level requested by QEMU with the value the virtual CPU read. | A change to two reference builds brought both readings into agreement at EL1. The Z50 II firmware has yet to boot. |
+| [1. Inventory](phases/01-inventory.md) | Grouped files by camera model and version and checked their SHA-256 hashes before analysis. | The inventory distinguishes revisions that could otherwise be mistaken for the same file. |
+| [2. Package structure](phases/02-layout.md) | Compared byte ranges across update packages. | Internal region names remain hypotheses. Matching bytes alone cannot establish a function or turn a file offset into a memory address. |
+| [3. Exposure monitor](phases/03-monitor.md) | Processed 10-bit luma on ARM64 and calculated display masks separately. | The generic virtual board reproduces False Color and waveform data. [Repeat the test](QEMU.md#2-validate-the-arm64-exposure-monitor). |
+| [4. Video pipeline](phases/04-pipeline.md) | Compared files, metadata and components of the reference emulators. | The evidence for color, Bayer processing and recording leaves the corresponding Z50 II firmware functions unidentified. |
+| [5. Color](phases/05-color.md) | Tested an assumed N-Log input transform and converted linear RGB to REDWideGamutRGB with Log3G10. | The [DCTL](COLOR.md) takes linearized input on the host. Camera calibration still requires measurements. |
+| [6. RAW and ProRes](phases/06-formats.md) | Tested synthetic Bayer samples and studied video file structures. | Converting recorded footage leaves access to unprocessed sensor data unverified. |
+| [7. Virtual board](phases/07-capture.md) | Separated input, queue and output in virtual RAM. | The z50ii-lab board uses synthetic registers to test a proposed data flow. |
+| [8. Timing](phases/08-timing.md) | Fed a three-slot queue and compared color output with the monitor on and off. | The test detects dropped frames. Host timing cannot establish EXPEED 7 throughput. |
+| [9. Peak detection](phases/09-peaks.md) | Compared a center sample with the maximum value in each block when reducing resolution. | The maximum preserves isolated highlight warnings but can enlarge the highlighted area. |
+| [10. MOV layout](phases/10-mov.md) | Calculated audio and video packet positions and compared them with the container tables. | The experiment reproduced the data layout in memory. Video encoding took place separately. |
+| [11. Reset and audio](phases/11-reset.md) | Tested a virtual reset and assembled HEVC video with PCM audio. | The host encoded the video. The guest assembled the data in virtual RAM. |
+| [12. Interface](phases/12-interface.md) | Separated profile, exposure, framing and playback controls. | The public simulator generates its patterns locally in the browser, independently of QEMU. |
+| [13. Startup](phases/13-boot.md) | Compared the exception level requested by QEMU with the value the virtual CPU read. | A change to two reference builds brought both readings into agreement at EL1. The Z50 II firmware has yet to boot. |
 
 ## Open questions
 

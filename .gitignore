@@ -23,3 +23,8 @@
 /research/
 /emulator/
 /extracted/
+!/CONTRIBUTING.md
+!/docs/phases/*.md
+!/.github/ISSUE_TEMPLATE/research-report.md
+!/.github/pull_request_template.md
+!/scripts/check_color.c

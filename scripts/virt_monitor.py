@@ -1,4 +1,4 @@
-"""Monitor de referência para virt/TCG. Não carrega firmware ou imagens de disco."""
+"""Reference monitor for QEMU virt with TCG. Runs without firmware or disk images."""
 from hashlib import sha256
 import json
 from pathlib import Path

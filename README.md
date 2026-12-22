@@ -1,64 +1,65 @@
 # Nikon Z50 II · Cinema Tools
 
-Projeto independente de pesquisa sobre monitoramento de exposição, cor e processamento de vídeo. A pergunta central é se podemos mudar o que o operador vê no visor sem alterar a imagem entregue ao gravador.
+Can a camera operator change the exposure aids in the viewfinder while leaving the recorded image untouched? This independent research project explores that question with an offline menu simulator and ARM64 processing tests in QEMU.
 
-**O que funciona hoje** — um simulador de menu offline e testes de processamento ARM64 no QEMU com entradas sintéticas. O firmware original da Z50 II ainda não iniciou no emulador. Este repositório não oferece atualização para instalar na câmera.
+**Project status** — You can try the controls in a browser and run the exposure monitor on a virtual CPU. Both use synthetic inputs. We have yet to boot the original Nikon Z50 II firmware in QEMU. This repository contains no firmware update to install on a camera.
 
-[Experimentar o visor](#1-experimentar-o-visor) · [Rodar os testes](#2-rodar-os-testes) · [13 fases da pesquisa](docs/FASES.md) · [Cor e DCTL](docs/COR.md) · [QEMU](docs/QEMU.md) · [Privacidade](docs/PRIVACIDADE.md)
+[Try the simulator](#1-try-the-simulator) · [Run the tests](#2-run-the-tests) · [Research phases](docs/PHASES.md) · [Color and DCTL](docs/COLOR.md) · [QEMU guide](docs/QEMU.md) · [Privacy](docs/PRIVACY.md)
 
-## 1. Experimentar o visor
+## 1. Try the simulator
 
-1. No GitHub, abra **Code → Download ZIP** e descompacte a pasta. Se preferir usar Git, execute os comandos abaixo.
-2. Abra **simulator/index.html** no Chrome. Mantenha os arquivos JS e CSS ao lado do HTML. A página funciona offline e gera as imagens no próprio navegador.
-3. Escolha **Barras** ou **Rampa** abaixo do LCD. Inicie a reprodução e pause onde quiser medir a exposição.
-4. Ative **False Color**, ligue **Waveform** e troque a LUT. Observe que as cores de alerta e a distribuição da forma de onda permanecem iguais no mesmo quadro.
-5. Desligue False Color, abra **Zebra → Personalizar** e ajuste o limiar. Com 90%, a indicação começa no código 921 de 1023.
-6. Use **Salvar ajuste** para guardar uma configuração e **Restaurar** para recuperá-la ou retornar ao padrão. Se o navegador bloquear a memória local, os ajustes valem somente durante a sessão.
+On GitHub, select **Code → Download ZIP** and extract the archive. Alternatively, clone the repository with Git.
 
 ```sh
 git clone https://github.com/shwcloud/Nikon_Z500II.git
 cd Nikon_Z500II
 ```
 
-| Controle | Atalho | Efeito |
+1. Open [simulator/index.html](simulator/index.html) from your local copy in Chrome. Keep the JavaScript and CSS files in the same folder. The browser generates the test patterns offline.
+2. Use the selector below the LCD to choose color bars or a grayscale ramp. Start playback, then pause on a frame. The simulator interface is in Brazilian Portuguese.
+3. Turn on **False Color** and **Waveform**, then press **Fn2** to toggle the preview lookup table (LUT). On a paused frame, the exposure colors and waveform should stay the same because both use the signal before the LUT.
+4. Turn off False Color. Open **Zebra** and choose a preset or set a custom threshold with the slider. At 90%, stripes start at code value 921 out of 1023.
+5. The two buttons at the bottom of the settings panel save a preset on the left and restore a preset or the defaults on the right. If the browser blocks local storage, changes last only for the current session.
+
+| Control | Keyboard shortcut | Action |
 |---|---|---|
-| Fn1 | 1 | Alterna False Color |
-| Fn2 | 2 | Alterna a visualização com LUT |
-| DISP | D | Alterna waveform, tela limpa e dados |
-| i ou MENU | I ou M | Abre ou fecha o menu no visor |
-| Seletor e OK | Setas, Enter e Esc | Navega, confirma e volta |
-| LCD ou EVF | V | Alterna a traseira e o visor ampliado |
-| Reprodução | Espaço com a página em foco | Inicia ou pausa a animação de teste |
+| Fn1 | 1 | Toggle False Color |
+| Fn2 | 2 | Toggle the preview LUT |
+| DISP | D | Cycle through waveform, clean view and status indicators |
+| i or MENU | I or M | Open or close the on-screen menu |
+| Directional pad and OK | Arrow keys, Enter and Esc | Navigate, confirm and go back |
+| LCD or EVF | V | Switch between the rear display and an enlarged viewfinder |
+| Playback | Space with the page in focus | Play or pause the test pattern |
 
-O menu inclui guias de enquadramento e desqueeze. O indicador SIM ilustra uma fila de três posições. As curvas do navegador são didáticas. A página não controla o QEMU, mede a câmera ou grava vídeo.
+The menu also includes framing guides and anamorphic desqueeze. The SIM indicator illustrates a three-slot queue. The browser uses illustrative tone curves and runs independently of QEMU. It does not read camera data or record video.
 
-## 2. Rodar os testes
+## 2. Run the tests
 
-Execute na raiz do projeto. Para começar, basta Python 3.10 ou superior. Os seis testes verificam os dados sintéticos de inicialização e os controles de validação. Eles não exigem câmera, compilador ou QEMU.
+From the repository root, run the six unit tests with Python 3.10 or later. They check the synthetic boot data and validation logic. No camera, compiler or emulator is required.
 
 ```sh
 python3 -B -m unittest discover -s scripts -p 'test_*.py' -v
 ```
 
-Os próximos ensaios são independentes. Escolha o que corresponde às ferramentas disponíveis no computador.
+The following checks run independently. Choose the ones that match your local tools.
 
-| Ensaio | Ferramentas adicionais | Comando |
+| Check | Additional requirements | Command or instructions |
 |---|---|---|
-| Visor, atalhos, ajustes e toque simulado | Node.js, Playwright acessível pelo Node e Chrome | `node scripts/check_simulator.cjs` |
-| CPU ARM64, serial e snapshot | QEMU AArch64 com TCG e qemu-img | `python3 -B scripts/test_qemu_trace.py` |
-| False Color, zebra e waveform em ARM64 | QEMU AArch64, Clang com alvo AArch64 e NumPy | `python3 -B scripts/virt_monitor.py` |
-| Segundo estágio em CPU3 | Builds específicos da Z6 III e da Zf, dtc e fdtget | [Procedimento avançado](docs/QEMU.md#3-testar-a-transferência-entre-núcleos) |
+| Display, shortcuts, settings and simulated touch | Node.js, Playwright available to Node, Chrome | `node scripts/check_simulator.cjs` |
+| ARM64 execution, serial output and snapshot restore | QEMU for AArch64 with TCG, qemu-img | `python3 -B scripts/test_qemu_trace.py` |
+| False Color, zebra and waveform on ARM64 | QEMU for AArch64, Clang targeting AArch64, NumPy | `python3 -B scripts/virt_monitor.py` |
+| Second-stage startup on CPU3 | Model-specific Z6 III or Zf build, dtc and fdtget | [Advanced QEMU guide](docs/QEMU.md#3-test-the-handoff-between-cpu-cores) |
 
-## 3. Entender os resultados
+## 3. Interpret the results
 
-| Recurso | Evidência de laboratório | Limite |
+| Feature | What we tested | What remains open |
 |---|---|---|
-| False Color e zebra | O teste compara cada ponto da máscara com uma referência Python | A disponibilidade de um plano equivalente na câmera continua em aberto |
-| N-Log e Log3G10 | Transformação experimental de cor e prévia sintética | Os perfis não caracterizam o sensor da Z50 II |
-| HEVC e PCM | Ensaios com codificação no computador e montagem em memória virtual | O menu público não é um gravador |
-| ProRes, N-RAW e RED RAW | Estudo de arquivos e formatos | Sem implementação de gravação interna |
-| Boot Nikon | Dois estágios de teste executados em modelos de referência | Nenhum sistema Nikon foi iniciado na Z50 II |
+| False Color and zebra | Compared each mask value with an independent Python calculation | Whether the Z50 II exposes an equivalent input plane |
+| N-Log and Log3G10 | Tested an experimental color transform and synthetic previews | Camera-specific sensor characterization |
+| HEVC and PCM | Encoded video on the host and assembled audio and video in virtual memory | Sustained recording inside the camera |
+| ProRes, N-RAW and RED RAW | Studied sample files and formats | Internal recording support for these formats |
+| Nikon boot process | Ran two synthetic stages on reference boards | Booting the original Z50 II firmware |
 
-A versão pública reúne código próprio selecionado e roteiros reproduzíveis. Os arquivos em [monitor](monitor/) incluem experimentos de diferentes fases. Alguns dependem de uma placa virtual específica. Consulte o [mapa dos componentes](docs/QEMU.md#4-localizar-o-código) antes de tentar compilá-los.
+The public repository includes selected source files and reproducible tests. Some experiments in [monitor](monitor/) depend on specific virtual boards. Check the [source guide](docs/QEMU.md#4-find-the-source-files) before compiling them.
 
-Os testes funcionam com a câmera desconectada. Mantenha firmware, vídeos, LUTs comerciais, dados de calibração e registros pessoais fora do repositório. As marcas citadas identificam os equipamentos e formatos estudados. O projeto não tem vínculo oficial com os fabricantes.
+Keep the camera disconnected during testing. Keep firmware, recordings, proprietary LUTs, calibration data and personal logs out of the repository. Product names identify the equipment and formats under study. This project is independent of the manufacturers.

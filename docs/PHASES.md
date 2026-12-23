@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [Contribution guide](../CONTRIBUTING.md) · [QEMU experiments](QEMU.md)
 
-Start with [Phase 17](phases/17-board.md) for the current investigation of the original camera. We distinguish evidence from published Nikon source code, observations from private files and earlier synthetic tests.
+Start with [Phase 18](phases/18-init.md) for the current investigation of the original camera. We distinguish evidence from published Nikon source code, observations from private files and earlier synthetic tests.
 
 **Reading the evidence** · Lab observations summarize earlier experiments. Earlier public examples use generated inputs and test the specific claims named in each report. A passing arithmetic check leaves the original lab run and camera behavior unverified. The [source guide](QEMU.md#4-find-the-source-files) identifies the board-specific code.
 
@@ -27,6 +27,7 @@ Start with [Phase 17](phases/17-board.md) for the current investigation of the o
 | [15. CineScope monitor](phases/15-monitor.md) | Compared ProRes exports and source audio with different preview settings. | Source-based export kept display overlays out of the file. Live HDMI capture remains untested. |
 | [16. Original Z50 II](phases/16-native.md) | Examined three GPL releases, two updates, three HEVC sequence headers and Nikon menu documentation. | Three Linux memory layouts remain candidates. No single share_mem region fits a full uncompressed UHD 10-bit 4:2:2 frame. |
 | [17. Board comparison](phases/17-board.md) | Compared 61,674 regular files per kernel archive and compiled twelve device trees. | Two SPI properties distinguish pt1. Production selection, initial RAM disk and shared interrupt state remain unverified. |
+| [18. Linux startup files](phases/18-init.md) | Checked 72,484 regular files, four BusyBox configurations, interrupt declarations and Nikon license notices. | pt1 provides 16 IPCU interrupts. The deployed init provider, board selection and peer remain unknown. |
 
 ## Open questions
 

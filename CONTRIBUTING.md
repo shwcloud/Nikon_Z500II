@@ -2,7 +2,7 @@
 
 [Project overview](README.md) · [Research reports](docs/PHASES.md) · [Open a research report](https://github.com/shwcloud/Nikon_Z500II/issues/new?template=research-report.md)
 
-**Current priority** · [Reproduce the Linux startup and interrupt checks](docs/phases/18-init.md#reproduce-the-source-checks) with Nikon's GPL sources. The [open task](docs/phases/18-init.md#open-task) asks for independently documented evidence of which board and services ship. Include the release and a public source link. Keep all camera files private.
+**Current priority** · [Compare crop tags and decoded geometry](docs/phases/19-crop.md#open-task) from existing recordings, or look for an independent source identifying the installed startup filesystem and board. The [GPL inventory](docs/phases/19-crop.md#repeat-offline) needs no recording. Share only reviewed findings. Keep camera files private.
 
 ## Earlier desktop checks
 

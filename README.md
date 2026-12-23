@@ -1,16 +1,16 @@
 # Nikon Z50 II · Firmware and video research
 
-**Current work** · [Phase 18 traces Linux startup and interrupt requirements](docs/phases/18-init.md). The pt1 board description supplies all 16 interrupts expected by the IPCU driver. The [comparison across models](docs/phases/17-board.md) also favors pt1. The production choice is unconfirmed. The original Z50 II firmware has yet to boot in QEMU.
+**Current work** · [Phase 19 compares Nikon's crop metadata with 1,371 decoded frames](docs/phases/19-crop.md). All three recordings describe a nominal 5600 × 3144 region and contain 3840 × 2160 HEVC pictures. We have yet to locate the scaler, video buffers or original menu handlers.
 
-We are looking for independent documentation of the startup filesystem, communication between processors, sensor pipeline, video buffers and original display and menu handlers. The [source reader](scripts/phase18.py) runs offline without connecting to a camera. Simulator development remains paused. This project provides no firmware update.
+The [Linux startup research](docs/phases/18-init.md) still needs a production board selection and startup filesystem. The original Z50 II firmware has yet to boot in QEMU. Simulator development remains paused. This project provides no firmware update.
 
 [Research reports](docs/PHASES.md) · [How to contribute](CONTRIBUTING.md) · [QEMU experiments](docs/QEMU.md) · [Privacy](docs/PRIVACY.md) · [Earlier simulator](#1-try-the-simulator)
 
 ## Help with the research
 
-Start with the [contribution guide](CONTRIBUTING.md) or browse the [18 phases and two follow-up studies](docs/PHASES.md). Each report ends with a task and a way to check the result. No camera or firmware is needed.
+Start with the [contribution guide](CONTRIBUTING.md) or browse the [19 phases and two follow-up studies](docs/PHASES.md). Each report ends with a task and a way to check the result. No camera or firmware is needed.
 
-- **Current priority** · [Check startup and IPCU assumptions against production evidence](docs/phases/18-init.md#open-task).
+- **Current priority** · [Compare existing movie crop tags or provide an independent production boot reference](docs/phases/19-crop.md#open-task).
 - **Python** · [Check how small highlights survive preview scaling](docs/phases/09-peaks.md) or [test audio drift](docs/phases/11-reset.md).
 - **Color and display** · [Validate the DCTL on a CPU](docs/phases/05-color.md) or [test waveform independence](docs/phases/12-interface.md).
 - **External recording** · [Compare six Nikon video menus and test ProRes 422 HQ with synthetic 4:2:2](docs/phases/14c-video.md).

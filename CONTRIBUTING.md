@@ -1,6 +1,6 @@
 # Contributing to Nikon Z50 II Cinema Tools
 
-[Project overview](README.md) · [13 research reports](docs/PHASES.md) · [Open a research report](https://github.com/shwcloud/Nikon_Z500II/issues/new?template=research-report.md)
+[Project overview](README.md) · [14 research reports](docs/PHASES.md) · [Open a research report](https://github.com/shwcloud/Nikon_Z500II/issues/new?template=research-report.md)
 
 You can help with a laptop and Python 3.10 or newer. The first checks run offline using generated inputs. Keep the camera disconnected. No firmware, recordings, emulator or Python packages are needed for these checks.
 
@@ -16,7 +16,7 @@ git rev-parse --short HEAD
 python3 -B -m unittest discover -s scripts -p 'test_*.py' -v
 ```
 
-Expect **13 tests** on this baseline. Seven check video calculations and six check synthetic boot inputs and validation. Passing them does not start QEMU or verify camera support. For an independent reproduction, report the revision, Python version, test name and result. A failing case with a small example is especially useful.
+Expect **23 tests** on this baseline. Seven check video calculations, six cover the handoff fixtures and ten cover startup formats and timing. Passing them does not start QEMU or verify camera support. For an independent reproduction, report the revision, Python version, test name and result. A failing case with a small example is especially useful.
 
 3. Try one narrow check.
 
@@ -39,6 +39,7 @@ Each link leads to a report with the original question, method, findings, limits
 | Color science | [Phase 05](docs/phases/05-color.md) · [Host DCTL test](scripts/check_color.c) | Independent chromatic vectors catch a red/blue swap. Include the assumptions and tolerance. |
 | Queues and timing | [Phase 08](docs/phases/08-timing.md) · [Virtual producer](monitor/z50ii_timed.c) | A deterministic example reproduces a dropped frame with no wall-clock dependence. |
 | QEMU | [Phase 13](docs/phases/13-boot.md) · [Handoff driver](scripts/phase13_boot.py) | Mocked responses cover delayed completion and timeout while preserving the wrong-signal test. |
+| QEMU | [Phase 14](docs/phases/14-startup.md) · [Generic virt driver](scripts/phase14_virt.py) | Change the ELF entry while keeping the segment base fixed. Check both paused and running controls. |
 
 For a documentation contribution, follow one report from a clean clone and identify the first step you cannot reproduce. Include the missing prerequisite or suggest replacement text. The [QEMU guide](docs/QEMU.md) lists the separate requirements for virtual board experiments.
 

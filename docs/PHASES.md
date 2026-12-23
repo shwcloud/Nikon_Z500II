@@ -23,6 +23,7 @@ Select a phase to read its report and open task. Start with [peak detection](pha
 | [11. Reset and audio](phases/11-reset.md) | Tested a virtual reset and assembled HEVC video with PCM audio. | The host encoded the video. The guest assembled the data in virtual RAM. |
 | [12. Interface](phases/12-interface.md) | Separated profile, exposure, framing and playback controls. | The public simulator generates its patterns locally in the browser, independently of QEMU. |
 | [13. Startup](phases/13-boot.md) | Compared the exception level requested by QEMU with the value the virtual CPU read. | A change to two reference builds brought both readings into agreement at EL1. The Z50 II firmware has yet to boot. |
+| [14. Loading and reset](phases/14-startup.md) | Screened six packages and compared identical test instructions with and without CPU selection in QEMU virt. | The loaded bytes matched while the initial PC differed. The camera reset vector remains unknown. |
 
 ## Open questions
 

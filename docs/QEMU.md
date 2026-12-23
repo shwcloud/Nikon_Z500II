@@ -2,7 +2,9 @@
 
 [Home](../README.md) · [Research phases](PHASES.md)
 
-This guide covers three independent experiments. The first checks a generic virtual machine. The second runs the exposure monitor. The third uses model-specific research builds to test the handoff between two synthetic programs. All three run without camera files.
+The three experiments below and the linked Phase 14 test run without camera files. The first checks a generic virtual machine. The second runs the exposure monitor. The third uses model-specific research builds to test the handoff between two synthetic programs.
+
+For the [Phase 14 loading and reset experiment](phases/14-startup.md), use the generic virt machine with fdtget. The driver tests both paused and running configurations independently of the two reference boards.
 
 ## 1. Check the generic virtual machine
 

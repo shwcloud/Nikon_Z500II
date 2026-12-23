@@ -8,11 +8,11 @@ Can a camera operator change the exposure aids in the viewfinder while leaving t
 
 ## Help with the research
 
-Start with the [contribution guide](CONTRIBUTING.md) or browse the [13 phase reports](docs/PHASES.md). Each report ends with a task and a way to check the result. No camera or firmware is needed.
+Start with the [contribution guide](CONTRIBUTING.md) or browse the [14 phase reports](docs/PHASES.md). Each report ends with a task and a way to check the result. No camera or firmware is needed.
 
 - **Python** · [Check how small highlights survive preview scaling](docs/phases/09-peaks.md) or [test audio drift](docs/phases/11-reset.md).
 - **Color and display** · [Validate the DCTL on a CPU](docs/phases/05-color.md) or [test waveform independence](docs/phases/12-interface.md).
-- **Emulation** · [Review what ran on the Z6 III and Zf virtual boards](docs/phases/13-boot.md) and the evidence still needed for the Z50 II.
+- **Emulation** · [Compare loading and reset in QEMU](docs/phases/14-startup.md) or [review what ran on the Z6 III and Zf virtual boards](docs/phases/13-boot.md) and the evidence still needed for the Z50 II.
 
 [Report a reproduction or discrepancy](https://github.com/shwcloud/Nikon_Z500II/issues/new?template=research-report.md). Include the phase, revision, commands and expected and observed results.
 
@@ -45,7 +45,7 @@ The menu also includes framing guides and anamorphic desqueeze. The SIM indicato
 
 ## 2. Run the tests
 
-From the repository root, run the 13 unit tests with Python 3.10 or later. Seven check video calculations and six check synthetic boot data and validation logic. No camera, compiler or emulator is required.
+From the repository root, run the 23 unit tests with Python 3.10 or later. Seven check video calculations, six check the handoff fixtures and ten check startup formats and timing. No camera, compiler or emulator is required.
 
 ```sh
 python3 -B -m unittest discover -s scripts -p 'test_*.py' -v
@@ -59,6 +59,7 @@ The following checks run independently. Choose the ones that match your local to
 | Display, shortcuts, settings and simulated touch | Node.js, Playwright available to Node, Chrome | `node scripts/check_simulator.cjs` |
 | ARM64 execution, serial output and snapshot restore | QEMU for AArch64 with TCG, qemu-img | `python3 -B scripts/test_qemu_trace.py` |
 | False Color, zebra and waveform on ARM64 | QEMU for AArch64, Clang targeting AArch64, NumPy | `python3 -B scripts/virt_monitor.py` |
+| Program loading and reset | QEMU for AArch64 with TCG, fdtget | [Phase 14 controls](docs/phases/14-startup.md#reproduce-the-controls) |
 | Second-stage startup on CPU3 | Model-specific Z6 III or Zf build, dtc and fdtget | [Advanced QEMU guide](docs/QEMU.md#3-test-the-handoff-between-cpu-cores) |
 
 ## 3. Interpret the results

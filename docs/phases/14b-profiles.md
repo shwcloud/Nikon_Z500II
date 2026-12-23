@@ -46,6 +46,8 @@ python3 -B scripts/phase14b_profiles.py "$NX_TETHER_RESOURCES"
 
 Results are specific to the desktop build and table layout. A missing comparison profile or parse failure should be reported separately from an absent field. Keep application resources, full configuration rows, paths and device identifiers private.
 
+[Phase 14C](14c-video.md) compares the application lists with six camera manuals and tests an external software encoder.
+
 ## Open task
 
 Independently repeat the comparison on a different desktop release. Report the application build, internal profile label and the four D/R pairs. Check whether the N-RAW and ProRes RAW HQ fields still appear in opposite tables. If a public reference links a profile label to a camera revision, cite the exact section and identify which model it covers. Keep firmware and camera recordings out of the report.

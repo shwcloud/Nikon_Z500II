@@ -25,6 +25,7 @@ Select a phase to read its report and open task. Start with [peak detection](pha
 | [13. Startup](phases/13-boot.md) | Compared the exception level requested by QEMU with the value the virtual CPU read. | A change to two reference builds brought both readings into agreement at EL1. The Z50 II firmware has yet to boot. |
 | [14. Loading and reset](phases/14-startup.md) | Screened six packages and compared identical test instructions with and without CPU selection in QEMU virt. | The loaded bytes matched while the initial PC differed. The camera reset vector remains unknown. |
 | [14B. Desktop profiles](phases/14b-profiles.md) | Compared two NX Tether tables and reviewed historical emulator sources. | The model name is confirmed. The RAW tone fields disagree and no target boot description emerged. |
+| [14C. Recording formats](phases/14c-video.md) | Compared six Nikon manuals with 17 desktop sections and encoded generated 4:2:2 frames. | Identical lists correspond to different menus. The ProRes result is a host test. |
 
 ## Open questions
 

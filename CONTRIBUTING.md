@@ -16,7 +16,7 @@ git rev-parse --short HEAD
 python3 -B -m unittest discover -s scripts -p 'test_*.py' -v
 ```
 
-Expect **30 tests** on this baseline. Seven check video calculations, six cover the handoff fixtures, ten cover startup formats and timing, and seven cover desktop profile comparisons. Passing them does not start QEMU or verify camera support. For an independent reproduction, report the revision, Python version, test name and result. A failing case with a small example is especially useful.
+Expect **36 tests** on this baseline. Seven check video calculations, six cover the handoff fixtures, ten cover startup formats and timing, seven cover desktop profiles and six cover profile differences and chroma patterns. Passing them does not start QEMU or verify camera support. For an independent reproduction, report the revision, Python version, test name and result. A failing case with a small example is especially useful.
 
 3. Try one narrow check.
 
@@ -39,6 +39,7 @@ Each link leads to a report with the original question, method, findings, limits
 | Color science | [Phase 05](docs/phases/05-color.md) · [Host DCTL test](scripts/check_color.c) | Independent chromatic vectors catch a red/blue swap. Include the assumptions and tolerance. |
 | Queues and timing | [Phase 08](docs/phases/08-timing.md) · [Virtual producer](monitor/z50ii_timed.c) | A deterministic example reproduces a dropped frame with no wall-clock dependence. |
 | QEMU | [Phase 13](docs/phases/13-boot.md) · [Handoff driver](scripts/phase13_boot.py) | Mocked responses cover delayed completion and timeout while preserving the wrong-signal test. |
+| Video | [Phase 14C](docs/phases/14c-video.md) · [Chroma test](scripts/phase14c_prores.py) | Compare stripe widths using synthetic frames and measure decoded row differences. |
 | Metadata | [Phase 14B](docs/phases/14b-profiles.md) · [Profile tests](scripts/test_phase14b.py) | Compare declaration and range records separately across application releases. |
 | QEMU | [Phase 14](docs/phases/14-startup.md) · [Generic virt driver](scripts/phase14_virt.py) | Change the ELF entry while keeping the segment base fixed. Check both paused and running controls. |
 

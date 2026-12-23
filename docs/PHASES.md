@@ -26,6 +26,7 @@ Select a phase to read its report and open task. Start with [peak detection](pha
 | [14. Loading and reset](phases/14-startup.md) | Screened six packages and compared identical test instructions with and without CPU selection in QEMU virt. | The loaded bytes matched while the initial PC differed. The camera reset vector remains unknown. |
 | [14B. Desktop profiles](phases/14b-profiles.md) | Compared two NX Tether tables and reviewed historical emulator sources. | The model name is confirmed. The RAW tone fields disagree and no target boot description emerged. |
 | [14C. Recording formats](phases/14c-video.md) | Compared six Nikon manuals with 17 desktop sections and encoded generated 4:2:2 frames. | Identical lists correspond to different menus. The ProRes result is a host test. |
+| [15. CineScope monitor](phases/15-monitor.md) | Compared ProRes exports and source audio with different preview settings. | Source-based export kept display overlays out of the file. Live HDMI capture remains untested. |
 
 ## Open questions
 

@@ -1,14 +1,24 @@
 # Nikon Z50 II · Cinema Tools
 
-Can a camera operator change the exposure aids in the viewfinder while leaving the recorded image untouched? This independent research project explores that question with an offline menu simulator and ARM64 processing tests in QEMU.
+Can a camera operator change the exposure aids in the viewfinder while leaving the recorded image untouched? This independent research project explores that question with a local video monitor, an offline menu simulator and ARM64 processing tests in QEMU.
 
-**Project status** — You can try the controls in a browser and run the exposure monitor on a virtual CPU. Both use synthetic inputs. We have yet to boot the original Nikon Z50 II firmware in QEMU. This repository contains no firmware update to install on a camera.
+**Project status** — CineScope can preview local clips and export ProRes 422 HQ on the host computer. The simulator and virtual CPU experiments use synthetic inputs. We have yet to boot the original Nikon Z50 II firmware in QEMU. This repository contains no firmware update to install on a camera.
 
 [Try the simulator](#1-try-the-simulator) · [Run the tests](#2-run-the-tests) · [Research phases](docs/PHASES.md) · [Color and DCTL](docs/COLOR.md) · [QEMU guide](docs/QEMU.md) · [Privacy](docs/PRIVACY.md)
 
+## Monitor and export video with CineScope
+
+With Python 3.10+, FFmpeg and ffprobe available, run the generated demo from the repository root.
+
+```sh
+python3 -B scripts/phase15.py --open
+```
+
+Use **F** for False Color, **Z** for zebra and **I / O** to select a range. Click **Exportar ProRes HQ** to save the clean video. The [Phase 15 guide](docs/phases/15-monitor.md) covers your own clips, display LUTs, waveform, RGB Parade, experimental Log3G10 and the limits of file-based recording.
+
 ## Help with the research
 
-Start with the [contribution guide](CONTRIBUTING.md) or browse the [14 phases and two follow-up studies](docs/PHASES.md). Each report ends with a task and a way to check the result. No camera or firmware is needed.
+Start with the [contribution guide](CONTRIBUTING.md) or browse the [15 phases and two follow-up studies](docs/PHASES.md). Each report ends with a task and a way to check the result. No camera or firmware is needed.
 
 - **Python** · [Check how small highlights survive preview scaling](docs/phases/09-peaks.md) or [test audio drift](docs/phases/11-reset.md).
 - **Color and display** · [Validate the DCTL on a CPU](docs/phases/05-color.md) or [test waveform independence](docs/phases/12-interface.md).
@@ -47,7 +57,7 @@ The menu also includes framing guides and anamorphic desqueeze. The SIM indicato
 
 ## 2. Run the tests
 
-From the repository root, run the 36 unit tests with Python 3.10 or later. Seven check video calculations, six check the handoff fixtures, ten check startup formats and timing, seven check desktop profiles and six check profile differences and chroma patterns. No camera, compiler or emulator is required.
+From the repository root, run the 43 unit tests with Python 3.10 or later. Seven check video calculations, six check the handoff fixtures, ten check startup formats and timing, seven check desktop profiles, six check profile differences and chroma patterns, and seven check the file monitor. No camera, compiler or emulator is required.
 
 ```sh
 python3 -B -m unittest discover -s scripts -p 'test_*.py' -v

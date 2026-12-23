@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="session" content="__LOCAL_SESSION__">
+<title>CineScope · Monitor local</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header><div class="bar">
+<div class="brand"><svg viewBox="0 0 38 32" width="36" aria-hidden="true"><path fill="currentColor" d="M1 23 12 3h8L9 23zm9 6L24 3h8L18 29zm12 0 11-20 4 7-7 13z"/></svg>CineScope</div>
+<div class="rule"></div><div id="model">Nikon Z50 II</div>
+<div class="spacer"></div><span class="online"><i></i> Sessão local</span>
+<button id="keys" aria-label="Atalhos" title="Atalhos de teclado" data-ico="keys"></button>
+<button id="expand" aria-label="Tela cheia" title="Tela cheia" data-ico="expand"></button>
+</div></header>
+<main>
+<section class="deck">
+<div class="screen card">
+<div class="sourcerow"><span data-ico="movie"></span><select id="clip" aria-label="Clipe local"></select><div class="spacer"></div><span class="mono" id="format"></span></div>
+<div class="stage" id="stage">
+<canvas width="768" height="432" id="view" aria-label="Visor"></canvas>
+<div class="hud"><span id="look">N-Log</span><span id="recLamp" hidden>● REC</span></div>
+<span id="code"></span>
+<div id="busy">Preparando visor…</div>
+</div>
+<div class="transport">
+<div class="track"><div id="selected"></div><input id="seek" type="range" aria-label="Quadro" min="0" value="0"></div>
+<div class="buttons">
+<button id="prev" data-ico="prev" title="Quadro anterior (←)" aria-label="Anterior"></button>
+<button id="play" data-ico="play" title="Reproduzir ou pausar (espaço)" aria-label="Reproduzir"></button>
+<button id="next" data-ico="next" title="Próximo quadro (→)" aria-label="Próximo"></button>
+<button id="sound" data-ico="mute" title="Áudio da prévia (M)" aria-label="Áudio"></button>
+<div class="time mono"><span id="now">00:00:00:00</span> <span id="end"></span></div>
+<div class="spacer"></div>
+<button id="in" class="mark" title="Marcar entrada (I)">I</button>
+<button id="out" class="mark" title="Marcar saída (O)">O</button>
+<button id="reset" data-ico="reset" aria-label="Limpar intervalo" title="Selecionar tudo"></button>
+<button id="rec" class="rec" title="Iniciar ou encerrar trecho (R)"><i></i><span>Gravar trecho</span></button>
+</div></div>
+</div>
+<aside class="card">
+<div class="panel">
+<h2><span data-ico="eye"></span>Monitor <small>SÓ VISOR</small></h2>
+<div class="row"><label for="fc">False Color</label><input type="checkbox" id="fc" role="switch"></div>
+<div class="legend" id="legend" aria-label="Faixas de luminância"></div>
+<div class="row"><label for="zebra">Zebra</label><input type="checkbox" id="zebra" role="switch"></div>
+<div class="row threshold"><input type="range" min="50" max="100" value="90" aria-label="Limiar da zebra" id="cut"><output id="cutValue">90%</output></div>
+<div class="row"><label for="lut">LUT de visualização</label><button id="pick" class="link import">+ Importar</button><input type="file" id="import" accept=".cube" hidden></div>
+<select id="lut"><option value="log">Log · sem LUT</option><option value="709">Rec.709 · prévia</option></select>
+<div class="row" id="exposureRow" hidden><label for="exposure">Prévia</label><input id="exposure" type="range" min="-4" max="2" step="0.25" value="0"><output id="exposureValue">0 EV</output></div>
+</div>
+<div class="panel export">
+<h2><span data-ico="film"></span>Gravação <small>422 HQ</small></h2>
+<fieldset id="modes"><legend>Cor do arquivo</legend><label><input type="radio" name="profile" value="source" checked><span id="source">N-Log</span></label><label><input type="radio" name="profile" value="rwg"><span>Log3G10</span></label></fieldset>
+<div id="gamut"></div>
+<div class="bounds"><div>Entrada<b id="beg"></b></div><div>Saída<b id="finish"></b></div></div>
+<div class="summary"><span id="duration"></span><span id="spec"></span></div>
+<button id="save"><span data-ico="save"></span>Exportar ProRes HQ</button>
+<div id="progress" hidden><progress max="1" value="0"></progress><button id="cancel">Cancelar</button></div>
+<div id="result" role="status" hidden></div>
+</div>
+</aside>
+</section>
+<section class="scopes">
+<div class="card scope"><h3><span data-ico="wave"></span>Waveform <em>Y</em><small id="level"></small></h3><div class="plot"><canvas id="wave" width="768" height="192"></canvas></div></div>
+<div class="card scope"><h3><span data-ico="parade"></span>RGB Parade <em>R G B</em><small>ANTES DA LUT</small></h3><div class="plot"><canvas id="parade" width="768" height="192"></canvas></div></div>
+</section>
+<footer><span>Prévia 768 × 432 · Escopos da fonte em 10 bits</span><span id="fps"></span></footer>
+</main>
+<dialog id="help"><button id="closeHelp" aria-label="Fechar">×</button><h2>Atalhos do monitor</h2>
+<p>Espaço · reproduzir ou pausar<br>← → · quadro anterior ou seguinte<br>I / O · marcar entrada e saída inclusivas<br>R · gravar até outro R ou o fim do clipe<br>F · False Color &nbsp; Z · zebra &nbsp; M · áudio</p>
+<p>Gravar trecho marca a reprodução e exporta a seleção a partir do original. A exportação segue a curva escolhida. LUT, alertas e gráficos ficam apenas no visor.</p>
+<p>A LUT personalizada recebe RGB no perfil selecionado. Use um arquivo 3D .cube de 2 a 65 pontos por eixo. A prévia Rec.709 é ilustrativa.</p>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

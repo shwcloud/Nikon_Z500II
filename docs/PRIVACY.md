@@ -4,6 +4,8 @@
 
 The simulator draws synthetic charts in the browser. The QEMU tests generate temporary inputs. You can run the examples with the camera disconnected and without sharing any personal files.
 
+The Phase 15 monitor can also open personally supplied clips. It serves reduced frames and preview audio on the loopback interface. Other users on the same computer could access that service while it runs. Use a trusted computer, stop it with Ctrl+C when finished, and keep all take directories and local manifests private. The viewer holds imported LUTs in memory.
+
 ## Before testing
 
 1. Use a separate working copy. Keep the camera disconnected and your original files outside the public repository.

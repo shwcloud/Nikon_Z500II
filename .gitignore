@@ -28,3 +28,6 @@
 !/.github/ISSUE_TEMPLATE/research-report.md
 !/.github/pull_request_template.md
 !/scripts/check_color.c
+!/studio/index.html
+!/studio/app.js
+!/studio/style.css

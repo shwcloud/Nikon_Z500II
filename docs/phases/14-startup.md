@@ -59,6 +59,8 @@ python3 -B scripts/phase14_virt.py
 
 Expect three lines confirming 28 bytes in RAM with PC zero, six cycle lines and a final PASS. Each execution checks both the final PC and registers. Report your QEMU version and the first failed expectation if results differ.
 
+The [Phase 14B follow-up](14b-profiles.md) checks desktop model metadata and the local histories of both emulator projects.
+
 ## Open task
 
 Add a fourth **synthetic** control using the same 128 MiB configuration. Keep the segment base fixed and move the ELF entry by inserting a second guard instruction. Verify the full segment in RAM, the new entry PC with CPU selection, zero PC without selection, and identical serial output after reset. Include a negative case where the declared entry falls beyond the file-backed segment.

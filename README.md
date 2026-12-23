@@ -1,12 +1,25 @@
-# Nikon Z50 II · Cinema Tools
+# Nikon Z50 II · Firmware and video research
 
-Can a camera operator change the exposure aids in the viewfinder while leaving the recorded image untouched? This independent research project explores that question with a local video monitor, an offline menu simulator and ARM64 processing tests in QEMU.
+**Current work** · [Phase 16 examines Nikon's published Linux sources](docs/phases/16-native.md). We found three possible ARM64 memory layouts and a Nikon-specific Linux startup option. The production layout and original firmware boot in QEMU remain unverified. We have paused simulator development.
 
-**Project status** — CineScope can preview local clips and export ProRes 422 HQ on the host computer. The simulator and virtual CPU experiments use synthetic inputs. We have yet to boot the original Nikon Z50 II firmware in QEMU. This repository contains no firmware update to install on a camera.
+The next priority is evidence linking a board description to a specific Z50 II release. We are also looking for the sensor pipeline, video buffers, LCD and viewfinder compositor and original menu handlers. The [offline source reader](scripts/phase16.py) checks Nikon's public archives without connecting to a camera. This project provides no firmware update.
 
-[Try the simulator](#1-try-the-simulator) · [Run the tests](#2-run-the-tests) · [Research phases](docs/PHASES.md) · [Color and DCTL](docs/COLOR.md) · [QEMU guide](docs/QEMU.md) · [Privacy](docs/PRIVACY.md)
+[Research reports](docs/PHASES.md) · [How to contribute](CONTRIBUTING.md) · [QEMU experiments](docs/QEMU.md) · [Privacy](docs/PRIVACY.md) · [Earlier simulator](#1-try-the-simulator)
 
-## Monitor and export video with CineScope
+## Help with the research
+
+Start with the [contribution guide](CONTRIBUTING.md) or browse the [16 phases and two follow-up studies](docs/PHASES.md). Each report ends with a task and a way to check the result. No camera or firmware is needed.
+
+- **Current priority** · [Identify the production board description and distinguish its reserved memory regions](docs/phases/16-native.md#open-task).
+- **Python** · [Check how small highlights survive preview scaling](docs/phases/09-peaks.md) or [test audio drift](docs/phases/11-reset.md).
+- **Color and display** · [Validate the DCTL on a CPU](docs/phases/05-color.md) or [test waveform independence](docs/phases/12-interface.md).
+- **External recording** · [Compare six Nikon video menus and test ProRes 422 HQ with synthetic 4:2:2](docs/phases/14c-video.md).
+- **Camera profiles** · [Compare the RAW tone fields in two desktop tables](docs/phases/14b-profiles.md) using synthetic examples.
+- **Emulation** · [Compare loading and reset in QEMU](docs/phases/14-startup.md) or [review what ran on the Z6 III and Zf virtual boards](docs/phases/13-boot.md) and the evidence still needed for the Z50 II.
+
+[Report a reproduction or discrepancy](https://github.com/shwcloud/Nikon_Z500II/issues/new?template=research-report.md). Include the phase, revision, commands and expected and observed results.
+
+## Earlier desktop tools · CineScope
 
 With Python 3.10+, FFmpeg and ffprobe available, run the generated demo from the repository root.
 
@@ -15,18 +28,6 @@ python3 -B scripts/phase15.py --open
 ```
 
 Use **F** for False Color, **Z** for zebra and **I / O** to select a range. Click **Exportar ProRes HQ** to save the clean video. The [Phase 15 guide](docs/phases/15-monitor.md) covers your own clips, display LUTs, waveform, RGB Parade, experimental Log3G10 and the limits of file-based recording.
-
-## Help with the research
-
-Start with the [contribution guide](CONTRIBUTING.md) or browse the [15 phases and two follow-up studies](docs/PHASES.md). Each report ends with a task and a way to check the result. No camera or firmware is needed.
-
-- **Python** · [Check how small highlights survive preview scaling](docs/phases/09-peaks.md) or [test audio drift](docs/phases/11-reset.md).
-- **Color and display** · [Validate the DCTL on a CPU](docs/phases/05-color.md) or [test waveform independence](docs/phases/12-interface.md).
-- **External recording** · [Compare six Nikon video menus and test ProRes 422 HQ with synthetic 4:2:2](docs/phases/14c-video.md).
-- **Camera profiles** · [Compare the RAW tone fields in two desktop tables](docs/phases/14b-profiles.md) using synthetic examples.
-- **Emulation** · [Compare loading and reset in QEMU](docs/phases/14-startup.md) or [review what ran on the Z6 III and Zf virtual boards](docs/phases/13-boot.md) and the evidence still needed for the Z50 II.
-
-[Report a reproduction or discrepancy](https://github.com/shwcloud/Nikon_Z500II/issues/new?template=research-report.md). Include the phase, revision, commands and expected and observed results.
 
 ## 1. Try the simulator
 

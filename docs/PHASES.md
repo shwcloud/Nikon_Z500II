@@ -2,11 +2,9 @@
 
 [Home](../README.md) · [Contribution guide](../CONTRIBUTING.md) · [QEMU experiments](QEMU.md)
 
-The project began with exposure monitoring and expanded to include video processing and virtual CPU startup. This summary separates results from camera footage, which is outside the public distribution, from tests you can repeat with synthetic inputs.
+Start with [Phase 16](phases/16-native.md) for the current investigation of the original camera. We distinguish evidence from published Nikon source code, observations from private files and earlier synthetic tests.
 
-Select a phase to read its report and open task. Start with [peak detection](phases/09-peaks.md) for a Python-only example or [the interface](phases/12-interface.md) for a browser check.
-
-**Reading the evidence** · Lab observations summarize earlier experiments. Public examples use generated inputs and test the specific claims named in each report. A passing arithmetic check leaves the original lab run and camera behavior unverified. The [source guide](QEMU.md#4-find-the-source-files) identifies the board-specific code.
+**Reading the evidence** · Lab observations summarize earlier experiments. Earlier public examples use generated inputs and test the specific claims named in each report. A passing arithmetic check leaves the original lab run and camera behavior unverified. The [source guide](QEMU.md#4-find-the-source-files) identifies the board-specific code.
 
 | Phase | Method | Result and limitations |
 |---|---|---|
@@ -27,6 +25,7 @@ Select a phase to read its report and open task. Start with [peak detection](pha
 | [14B. Desktop profiles](phases/14b-profiles.md) | Compared two NX Tether tables and reviewed historical emulator sources. | The model name is confirmed. The RAW tone fields disagree and no target boot description emerged. |
 | [14C. Recording formats](phases/14c-video.md) | Compared six Nikon manuals with 17 desktop sections and encoded generated 4:2:2 frames. | Identical lists correspond to different menus. The ProRes result is a host test. |
 | [15. CineScope monitor](phases/15-monitor.md) | Compared ProRes exports and source audio with different preview settings. | Source-based export kept display overlays out of the file. Live HDMI capture remains untested. |
+| [16. Original Z50 II](phases/16-native.md) | Examined three GPL releases, two updates, three HEVC sequence headers and Nikon menu documentation. | Three Linux memory layouts remain candidates. No single share_mem region fits a full uncompressed UHD 10-bit 4:2:2 frame. |
 
 ## Open questions
 
@@ -34,4 +33,4 @@ We searched the Z50 II C1.10 and C1.11 update packages for 12 literal markers, i
 
 The next milestone is independent evidence for the Z50 II boot image, reset state and memory map. Until then, results from the Z6 III and Zf reference machines apply only to those virtual boards.
 
-To contribute, provide a test with generated inputs, tool versions, the expected result and the observed result. Review the [privacy checklist](PRIVACY.md) before sharing anything.
+For the current phase, include source provenance, revision, distinguishing properties and any remaining ambiguity. Review the [privacy checklist](PRIVACY.md) before sharing anything.

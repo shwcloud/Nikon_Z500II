@@ -1,16 +1,16 @@
 # Nikon Z50 II · Firmware and video research
 
-**Current work** · [Phase 16 examines Nikon's published Linux sources](docs/phases/16-native.md). We found three possible ARM64 memory layouts and a Nikon-specific Linux startup option. The production layout and original firmware boot in QEMU remain unverified. We have paused simulator development.
+**Current work** · [Phase 17 compares Nikon's Z50 II, Z6 III and Z5 II Linux sources](docs/phases/17-board.md). Only the pt1 board description differs in two active SPI properties across the comparisons. We still need evidence of the production choice. The original Z50 II firmware has yet to boot in QEMU. Simulator development remains paused.
 
-The next priority is evidence linking a board description to a specific Z50 II release. We are also looking for the sensor pipeline, video buffers, LCD and viewfinder compositor and original menu handlers. The [offline source reader](scripts/phase16.py) checks Nikon's public archives without connecting to a camera. This project provides no firmware update.
+The next priority is an independent source for the production boot sequence, memory layout and communication between processors. We are also tracking the sensor pipeline, video buffers, display compositor and menu handlers. The [source comparison](scripts/phase17.py) runs offline without connecting to a camera. This project provides no firmware update.
 
 [Research reports](docs/PHASES.md) · [How to contribute](CONTRIBUTING.md) · [QEMU experiments](docs/QEMU.md) · [Privacy](docs/PRIVACY.md) · [Earlier simulator](#1-try-the-simulator)
 
 ## Help with the research
 
-Start with the [contribution guide](CONTRIBUTING.md) or browse the [16 phases and two follow-up studies](docs/PHASES.md). Each report ends with a task and a way to check the result. No camera or firmware is needed.
+Start with the [contribution guide](CONTRIBUTING.md) or browse the [17 phases and two follow-up studies](docs/PHASES.md). Each report ends with a task and a way to check the result. No camera or firmware is needed.
 
-- **Current priority** · [Identify the production board description and distinguish its reserved memory regions](docs/phases/16-native.md#open-task).
+- **Current priority** · [Check the pt1 candidate against independent production evidence](docs/phases/17-board.md#open-task).
 - **Python** · [Check how small highlights survive preview scaling](docs/phases/09-peaks.md) or [test audio drift](docs/phases/11-reset.md).
 - **Color and display** · [Validate the DCTL on a CPU](docs/phases/05-color.md) or [test waveform independence](docs/phases/12-interface.md).
 - **External recording** · [Compare six Nikon video menus and test ProRes 422 HQ with synthetic 4:2:2](docs/phases/14c-video.md).

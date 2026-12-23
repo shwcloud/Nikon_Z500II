@@ -1,8 +1,8 @@
-# Contributing to Nikon Z50 II Cinema Tools
+# Contributing to Nikon Z50 II research
 
 [Project overview](README.md) · [Research reports](docs/PHASES.md) · [Open a research report](https://github.com/shwcloud/Nikon_Z500II/issues/new?template=research-report.md)
 
-**Current priority** · [Reproduce the Z50 II board comparison](docs/phases/16-native.md#repeat-the-source-analysis) with Nikon's GPL sources. The [open task](docs/phases/16-native.md#open-task) asks for independently documented evidence of which variant ships. Include the release and a public source link. Keep all camera files private.
+**Current priority** · [Reproduce the Z50 II board comparison](docs/phases/17-board.md#reproduce-the-comparison) with Nikon's GPL sources. The [open task](docs/phases/17-board.md#open-task) asks for independently documented evidence of which variant ships. Include the release and a public source link. Keep all camera files private.
 
 ## Earlier desktop checks
 

@@ -2,7 +2,7 @@
 
 [Project overview](README.md) · [Research reports](docs/PHASES.md) · [Open a research report](https://github.com/shwcloud/Nikon_Z500II/issues/new?template=research-report.md)
 
-**Current priority** · [Compare crop tags and decoded geometry](docs/phases/19-crop.md#open-task) from existing recordings, or look for an independent source identifying the installed startup filesystem and board. The [GPL inventory](docs/phases/19-crop.md#repeat-offline) needs no recording. Share only reviewed findings. Keep camera files private.
+**Current priority** · [Compare electronic and lens VR](docs/phases/20-vr.md#open-task) from existing recordings, or look for an independent source identifying the installed startup filesystem and board. The [GPL inventory](docs/phases/19-crop.md#repeat-offline) needs no recording. Share only reviewed findings. Keep camera files private.
 
 ## Earlier desktop checks
 

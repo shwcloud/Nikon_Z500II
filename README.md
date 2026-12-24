@@ -1,6 +1,6 @@
 # Nikon Z50 II · Firmware and video research
 
-**Current work** · [Phase 19 compares Nikon's crop metadata with 1,371 decoded frames](docs/phases/19-crop.md). All three recordings describe a nominal 5600 × 3144 region and contain 3840 × 2160 HEVC pictures. We have yet to locate the scaler, video buffers or original menu handlers.
+**Current work** · [Phase 20 compares electronic and lens stabilization](docs/phases/20-vr.md). With electronic VR on, matching scene detail was about 1.25 times larger even though Nikon's nominal crop tag was unchanged. Adding lens VR left the measured scale essentially unchanged.
 
 The [Linux startup research](docs/phases/18-init.md) still needs a production board selection and startup filesystem. The original Z50 II firmware has yet to boot in QEMU. Simulator development remains paused. This project provides no firmware update.
 
@@ -8,9 +8,9 @@ The [Linux startup research](docs/phases/18-init.md) still needs a production bo
 
 ## Help with the research
 
-Start with the [contribution guide](CONTRIBUTING.md) or browse the [19 phases and two follow-up studies](docs/PHASES.md). Each report ends with a task and a way to check the result. No camera or firmware is needed.
+Start with the [contribution guide](CONTRIBUTING.md) or browse the [20 phases and two follow-up studies](docs/PHASES.md). Each report ends with a task and a way to check the result. No camera or firmware is needed.
 
-- **Current priority** · [Compare existing movie crop tags or provide an independent production boot reference](docs/phases/19-crop.md#open-task).
+- **Current priority** · [Review matched VR recordings or provide an independent production boot reference](docs/phases/20-vr.md#open-task).
 - **Python** · [Check how small highlights survive preview scaling](docs/phases/09-peaks.md) or [test audio drift](docs/phases/11-reset.md).
 - **Color and display** · [Validate the DCTL on a CPU](docs/phases/05-color.md) or [test waveform independence](docs/phases/12-interface.md).
 - **External recording** · [Compare six Nikon video menus and test ProRes 422 HQ with synthetic 4:2:2](docs/phases/14c-video.md).

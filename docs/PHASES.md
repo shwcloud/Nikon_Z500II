@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [Contribution guide](../CONTRIBUTING.md) · [QEMU experiments](QEMU.md)
 
-Start with [Phase 19](phases/19-crop.md) for the current investigation of the original camera. We distinguish evidence from published Nikon source code, observations from private files and earlier synthetic tests.
+Start with [Phase 20](phases/20-vr.md) for the current investigation of the original camera. We distinguish evidence from published Nikon source code, observations from private files and earlier synthetic tests.
 
 **Reading the evidence** · Lab observations summarize earlier experiments. Earlier public examples use generated inputs and test the specific claims named in each report. A passing arithmetic check leaves the original lab run and camera behavior unverified. The [source guide](QEMU.md#4-find-the-source-files) identifies the board-specific code.
 
@@ -29,6 +29,7 @@ Start with [Phase 19](phases/19-crop.md) for the current investigation of the or
 | [17. Board comparison](phases/17-board.md) | Compared 61,674 regular files per kernel archive and compiled twelve device trees. | Two SPI properties distinguish pt1. Production selection, initial RAM disk and shared interrupt state remain unverified. |
 | [18. Linux startup files](phases/18-init.md) | Checked 72,484 regular files, four BusyBox configurations, interrupt declarations and Nikon license notices. | pt1 provides 16 IPCU interrupts. The deployed init provider, board selection and peer remain unknown. |
 | [19. Movie crop and startup files](phases/19-crop.md) | Read geometry tags and HEVC headers, decoded 1,371 pictures and checked the default Linux startup list. | All three clips describe a nominal 5600 × 3144 crop and record UHD. The default Linux archive lacks /sbin/init. |
+| [20. Electronic and lens VR](phases/20-vr.md) | Decoded 276 frames and compared matched detail in three UHD 24p recordings. | Electronic VR increased scale by about 1.25× with unchanged nominal crop tags. Motion inputs differed. |
 
 ## Open questions
 

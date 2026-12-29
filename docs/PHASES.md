@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [Contribution guide](../CONTRIBUTING.md) · [QEMU experiments](QEMU.md)
 
-Start with [Phase 20](phases/20-vr.md) for the current investigation of the original camera. We distinguish evidence from published Nikon source code, observations from private files and earlier synthetic tests.
+Start with [Phase 26](phases/26-qemu.md) for the C1.03 machine and the [Mac build guide](Z502-MAC.md). We distinguish evidence from published Nikon source code, observations from private files and earlier synthetic tests.
 
 **Reading the evidence** · Lab observations summarize earlier experiments. Earlier public examples use generated inputs and test the specific claims named in each report. A passing arithmetic check leaves the original lab run and camera behavior unverified. The [source guide](QEMU.md#4-find-the-source-files) identifies the board-specific code.
 
@@ -30,11 +30,17 @@ Start with [Phase 20](phases/20-vr.md) for the current investigation of the orig
 | [18. Linux startup files](phases/18-init.md) | Checked 72,484 regular files, four BusyBox configurations, interrupt declarations and Nikon license notices. | pt1 provides 16 IPCU interrupts. The deployed init provider, board selection and peer remain unknown. |
 | [19. Movie crop and startup files](phases/19-crop.md) | Read geometry tags and HEVC headers, decoded 1,371 pictures and checked the default Linux startup list. | All three clips describe a nominal 5600 × 3144 crop and record UHD. The default Linux archive lacks /sbin/init. |
 | [20. Electronic and lens VR](phases/20-vr.md) | Decoded 276 frames and compared matched detail in three UHD 24p recordings. | Electronic VR increased scale by about 1.25× with unchanged nominal crop tags. Motion inputs differed. |
+| [21. Linux build feasibility](phases/21-kernel.md) | Compared configurations, compiled ten objects and checked paused memory maps. | The first Mac build stopped before producing a kernel. |
+| [22. Linux on virt](phases/22-virt.md) | Built two kernel variants twice and tested serial and interrupt controller configurations. | A test init ran on a generic virtual board. |
+| [23. Three candidate boards](phases/23-boards.md) | Tested the NKJ console on base, pt0 and pt1. | All three reached a shell with console changes. Production selection remains open. |
+| [24. IPCU](phases/24-ipcu.md) | Compared device registration, channel selection and close. | Eight receive interrupts registered without a message transfer. |
+| [25. Dependency controls and color](phases/25-controls.md) | Varied memory declarations and compared color labels across six clips. | Channel registration survived the changes. Generic color fields did not distinguish the profiles. |
+| [26. Z50 II on Apple Silicon](phases/26-qemu.md) | Integrated the upstream C1.03 model, checked host devices and isolated the lab menu. | Board initialization stops at the missing MCU image before guest execution. |
 
 ## Open questions
 
 We searched the Z50 II C1.10 and C1.11 update packages for 12 literal markers, including ELF, ARM64 Image, FDT and NISI headers. Neither package contained any of those exact byte sequences. The finding applies to the packaged files. It does not establish which systems run inside the camera.
 
-The next milestone is independent evidence for the Z50 II boot image, reset state and memory map. Until then, results from the Z6 III and Zf reference machines apply only to those virtual boards.
+Can the upstream native menu tests be reproduced without private per-camera data? The [Phase 26 investigation](phases/26-qemu.md#where-c103-stops) describes the separate requirements of the C1.03 machine. Results on Z6 III and Zf boards apply only to those models.
 
 For the current phase, include source provenance, revision, distinguishing properties and any remaining ambiguity. Review the [privacy checklist](PRIVACY.md) before sharing anything.

@@ -1,16 +1,24 @@
 # Nikon Z50 II · Firmware and video research
 
-**Current work** · [Phase 20 compares electronic and lens stabilization](docs/phases/20-vr.md). With electronic VR on, matching scene detail was about 1.25 times larger even though Nikon's nominal crop tag was unchanged. Adding lens VR left the measured scale essentially unchanged.
+**Phase 26 · [Z50 II C1.03 on Apple Silicon](docs/phases/26-qemu.md)**
 
-The [Linux startup research](docs/phases/18-init.md) still needs a production board selection and startup filesystem. The original Z50 II firmware has yet to boot in QEMU. Simulator development remains paused. This project provides no firmware update.
+We built WonderLantern's Z50 II machine on macOS and verified its identity through QEMU's control interface. Startup stops when the board asks for the original body microcontroller image. **We have not booted the original camera menus locally.**
+
+| What runs | What it shows |
+| --- | --- |
+| [Mac build and host checks](docs/Z502-MAC.md) | QEMU 10.2.4 recognizes the Z50 II C1.03 machine. Anyone with the build prerequisites can reproduce the missing-image diagnostic without camera data. |
+| [Z50 II GPL Linux](docs/phases/23-boards.md) | A test shell ran with three candidate device trees on a separate lab machine. |
+| [Lab display](docs/phases/26-qemu.md#who-drew-the-lab-menu) | The interactive menu came from a test application. The original menu results belong to the upstream team. |
+
+The goal is to understand how the Z50 II handles monitoring, exposure and video. This independent project provides no firmware update. The earlier browser simulator remains available for demonstration.
 
 [Research reports](docs/PHASES.md) · [How to contribute](CONTRIBUTING.md) · [QEMU experiments](docs/QEMU.md) · [Privacy](docs/PRIVACY.md) · [Earlier simulator](#1-try-the-simulator)
 
 ## Help with the research
 
-Start with the [contribution guide](CONTRIBUTING.md) or browse the [20 phases and two follow-up studies](docs/PHASES.md). Each report ends with a task and a way to check the result. No camera or firmware is needed.
+Start with the [contribution guide](CONTRIBUTING.md) or browse the [26 phases and two follow-up studies](docs/PHASES.md). Each report ends with a task and a way to check the result. No camera or firmware is needed.
 
-- **Current priority** · [Review matched VR recordings or provide an independent production boot reference](docs/phases/20-vr.md#open-task).
+- **Current priority** · [Reproduce the C1.03 Mac build or document a public test that needs no private camera data](docs/phases/26-qemu.md#open-task).
 - **Python** · [Check how small highlights survive preview scaling](docs/phases/09-peaks.md) or [test audio drift](docs/phases/11-reset.md).
 - **Color and display** · [Validate the DCTL on a CPU](docs/phases/05-color.md) or [test waveform independence](docs/phases/12-interface.md).
 - **External recording** · [Compare six Nikon video menus and test ProRes 422 HQ with synthetic 4:2:2](docs/phases/14c-video.md).
@@ -58,7 +66,7 @@ The menu also includes framing guides and anamorphic desqueeze. The SIM indicato
 
 ## 2. Run the tests
 
-From the repository root, run the 43 unit tests with Python 3.10 or later. Seven check video calculations, six check the handoff fixtures, ten check startup formats and timing, seven check desktop profiles, six check profile differences and chroma patterns, and seven check the file monitor. No camera, compiler or emulator is required.
+From the repository root, run the 51 unit tests with Python 3.10 or later. Eight cover the Phase 26 comparison and host checks. The others cover video, timing, startup, profiles and the file monitor. No camera, compiler or emulator is required.
 
 ```sh
 python3 -B -m unittest discover -s scripts -p 'test_*.py' -v
@@ -84,7 +92,7 @@ The following checks run independently. Choose the ones that match your local to
 | N-Log and Log3G10 | Tested an experimental color transform and synthetic previews | Camera-specific sensor characterization |
 | HEVC and PCM | Encoded video on the host and assembled audio and video in virtual memory | Sustained recording inside the camera |
 | ProRes, N-RAW and RED RAW | Studied sample files and formats | Internal recording support for these formats |
-| Nikon boot process | Ran two synthetic stages on reference boards | Booting the original Z50 II firmware |
+| Nikon boot process | Booted GPL Linux in the lab and tested C1.03 machine selection independently | Original camera firmware and native menus on our build |
 
 The public repository includes selected source files and reproducible tests. Some experiments in [monitor](monitor/) depend on specific virtual boards. Check the [source guide](docs/QEMU.md#4-find-the-source-files) before compiling them.
 

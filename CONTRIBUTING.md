@@ -2,7 +2,7 @@
 
 [Project overview](README.md) · [Research reports](docs/PHASES.md) · [Open a research report](https://github.com/shwcloud/Nikon_Z500II/issues/new?template=research-report.md)
 
-**Current priority** · [Compare electronic and lens VR](docs/phases/20-vr.md#open-task) from existing recordings, or look for an independent source identifying the installed startup filesystem and board. The [GPL inventory](docs/phases/19-crop.md#repeat-offline) needs no recording. Share only reviewed findings. Keep camera files private.
+**Current priority** · [Phase 26](docs/phases/26-qemu.md#open-task) welcomes independent checks of the [Apple Silicon build](docs/Z502-MAC.md). Report the exact QEMU machine, tool versions, first diagnostic and whether a guest ran. Help us identify a published way to reproduce the menu tests without per-camera data. Never attach firmware, NOR or NAND images, calibration data, private hashes or unedited logs.
 
 ## Earlier desktop checks
 
@@ -20,7 +20,7 @@ git rev-parse --short HEAD
 python3 -B -m unittest discover -s scripts -p 'test_*.py' -v
 ```
 
-Expect **43 tests** on this baseline. Seven check video calculations, six cover the handoff fixtures, ten cover startup formats and timing, seven cover desktop profiles, six cover profile differences and chroma patterns, and seven cover the file monitor. Passing them does not start QEMU or verify camera support. For an independent reproduction, report the revision, Python version, test name and result. A failing case with a small example is especially useful.
+Expect **51 tests** on this baseline. The eight Phase 26 checks use generated data for the source comparison and QMP responses. Passing them does not start QEMU or verify camera support. For an independent reproduction, report the revision, Python version, test name and result. A failing case with a small example is especially useful.
 
 3. Try one narrow check.
 

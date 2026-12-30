@@ -1,6 +1,6 @@
 # Phase 26 · Z50 II C1.03 in QEMU on Apple Silicon
 
-[Research index](../PHASES.md) · [Build instructions](../Z502-MAC.md) · [Help reproduce this](#open-task)
+[Research index](../PHASES.md) · [Build instructions](../Z502-MAC.md) · [Help reproduce this](#open-task) · [Current M2 test](26-m2-settings.md)
 
 **The Mac build registers the WonderLantern Z50 II machine. Local startup stops at its first required firmware image.** We have not seen an original Nikon menu in our own run.
 

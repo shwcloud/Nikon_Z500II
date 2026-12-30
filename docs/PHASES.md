@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [Contribution guide](../CONTRIBUTING.md) · [QEMU experiments](QEMU.md)
 
-Start with [Phase 26](phases/26-qemu.md) for the C1.03 machine and the [Mac build guide](Z502-MAC.md). We distinguish evidence from published Nikon source code, observations from private files and earlier synthetic tests.
+Start with the [research guide](README.md) for the current question, [required inputs](phases/26-inputs.md) and [M2 experiment](phases/26-m2-settings.md). The timeline below preserves earlier results and their original scope.
 
 **Reading the evidence** · Lab observations summarize earlier experiments. Earlier public examples use generated inputs and test the specific claims named in each report. A passing arithmetic check leaves the original lab run and camera behavior unverified. The [source guide](QEMU.md#4-find-the-source-files) identifies the board-specific code.
 
@@ -37,6 +37,9 @@ Start with [Phase 26](phases/26-qemu.md) for the C1.03 machine and the [Mac buil
 | [25. Dependency controls and color](phases/25-controls.md) | Varied memory declarations and compared color labels across six clips. | Channel registration survived the changes. Generic color fields did not distinguish the profiles. |
 | [26. Z50 II on Apple Silicon](phases/26-qemu.md) | Integrated the upstream C1.03 model, checked host devices and isolated the lab menu. | Board initialization stops at the missing MCU image before guest execution. |
 | [26B. BCLWC reset and integration](phases/26b-bclwc-reset.md) | Isolated early SPI/DMA stall in five cold-boot cases, checked M4 warm reset, unified 5-core boot and populated HPNFC NAND cross-read. | Diagnostic guests and GPL Linux only; stock `EG`/`EX` handshake and menus remain untested. |
+| [26. M7 on Ubuntu ARM64](Z502-UBUNTU.md) | Built QEMU 10.2.4 and executed an A53 diagnostic. | The generic parent read ENDM. Strict startup stopped at EX. |
+| [26. Input provenance](phases/26-inputs.md) | Compared component identities and checked the Nikon source release. | No verified public set of EG, EX and LOADER was identified. |
+| [26. M2 settings](phases/26-m2-settings.md) | Generated settings with no Linux payload. | The controlled native comparison remains open. |
 
 ## Open questions
 

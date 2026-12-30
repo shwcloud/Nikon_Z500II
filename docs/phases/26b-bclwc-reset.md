@@ -1,6 +1,6 @@
 # Phase 26B · BCLWC M4 reset order, warm reset, populated NAND, and unified 5-core check
 
-[Research index](../PHASES.md) · [Phase 26 C1.03 overview](26-qemu.md)
+[Research index](../PHASES.md) · [Phase 26 C1.03 overview](26-qemu.md) · [Current M2 test](26-m2-settings.md)
 
 **Reordering the Z50 II (`ex2295`) M4 reset registration prevents duplicate startup and early SPI/DMA stalls.** This note summarizes offline diagnostics run on macOS arm64 (QEMU `10.2.4`) against BCLWC `3a2568f` and WonderLantern `c89f817` using standalone diagnostic guests and open GPL Linux `4.14.313-ts-aarch64` / BusyBox only. No Nikon `EG`, `EX`, `LOADER`, production `LI`, unit backups or camera hardware were used.
 

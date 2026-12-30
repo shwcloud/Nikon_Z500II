@@ -2,9 +2,9 @@
 
 [Project overview](README.md) · [Research reports](docs/PHASES.md) · [Open a research report](https://github.com/shwcloud/Nikon_Z500II/issues/new?template=research-report.md)
 
-**Current priority** · [Phase 26](docs/phases/26-qemu.md#open-task) welcomes independent checks of the [Apple Silicon build](docs/Z502-MAC.md). Report the exact QEMU machine, tool versions, first diagnostic and whether a guest ran. Help us identify a published way to reproduce the menu tests without per-camera data. Never attach firmware, NOR or NAND images, calibration data, private hashes or unedited logs.
+**Current priority** · [Test the M2 settings profile](docs/phases/26-m2-settings.md). Anyone can check the generator. A lab with a known working C1.03 setup can also compare menu navigation. For build reports, follow [Ubuntu ARM64](docs/Z502-UBUNTU.md) or [macOS](docs/Z502-MAC.md). Share only [sanitized results](docs/PRIVACY.md).
 
-## Earlier desktop checks
+## Offline checks
 
 You can help with a laptop and Python 3.10 or newer. The first checks run offline using generated inputs. Keep the camera disconnected. No firmware, recordings, emulator or Python packages are needed for these checks.
 
@@ -20,7 +20,7 @@ git rev-parse --short HEAD
 python3 -B -m unittest discover -s scripts -p 'test_*.py' -v
 ```
 
-Expect **51 tests** on this baseline. The eight Phase 26 checks use generated data for the source comparison and QMP responses. Passing them does not start QEMU or verify camera support. For an independent reproduction, report the revision, Python version, test name and result. A failing case with a small example is especially useful.
+Expect **53 tests** on this baseline. Ten Phase 26 checks cover source comparison, QMP responses and synthetic settings. Passing them does not start QEMU or verify camera support. For an independent reproduction, report the revision, Python version, test name and result. A failing case with a small example is especially useful.
 
 3. Try one narrow check.
 

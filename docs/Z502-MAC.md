@@ -1,6 +1,6 @@
 # Build and check the Z50 II QEMU machine on Apple Silicon
 
-[Phase 26 results](phases/26-qemu.md) · [Other QEMU experiments](QEMU.md) · [Privacy](PRIVACY.md)
+[Phase 26 results](phases/26-qemu.md) · [Other QEMU experiments](QEMU.md) · [Privacy](PRIVACY.md) · [Current M2 test](phases/26-m2-settings.md)
 
 This is a host build and a firmware-free stop test. It runs QEMU headlessly with guest CPUs paused and no camera, disk, firmware or network adapter. A successful test ends at a missing input. The test never boots Nikon firmware.
 

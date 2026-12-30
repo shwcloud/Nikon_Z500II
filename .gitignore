@@ -31,3 +31,5 @@
 !/studio/index.html
 !/studio/app.js
 !/studio/style.css
+
+!/scripts/z502_ubuntu_build.sh

@@ -1,5 +1,7 @@
 # Phase 26 · Can the original Z50 II C1.03 menus start with synthetic settings?
 
+[Research guide](../README.md) · [Boot requirements](26-inputs.md) · [Ubuntu ARM64](../Z502-UBUNTU.md)
+
 **Experimental QEMU input only. Never flash it or put it on a camera card.** We have verified the generated layout on the paused generic M7 parent machine on macOS. We have yet to demonstrate an interactive menu with this profile.
 
 ## Generate a fresh settings file

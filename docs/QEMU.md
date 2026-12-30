@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [Research phases](PHASES.md)
 
-For the Z50 II C1.03 machine, start with the [Mac build and host checks](Z502-MAC.md). Read the [Phase 26 evidence](phases/26-qemu.md) before interpreting the result. The GPL Linux experiments and synthetic handoff tests use separate machines.
+For the current Z50 II C1.03 investigation, read the [boot requirements](phases/26-inputs.md), then choose [Ubuntu ARM64](Z502-UBUNTU.md) or [Apple Silicon](Z502-MAC.md). The GPL Linux experiments and synthetic handoff tests use separate machines.
 
 The three experiments below and the linked Phase 14 test run without camera files. The first checks a generic virtual machine. The second runs the exposure monitor. The third uses model-specific research builds to test the handoff between two synthetic programs.
 

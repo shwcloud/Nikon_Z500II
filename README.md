@@ -1,24 +1,26 @@
 # Nikon Z50 II · Firmware and video research
 
-**Phase 26 · [Z50 II C1.03 on Apple Silicon](docs/phases/26-qemu.md)**
+**Phase 26 · Can the original C1.03 menus run without private camera settings?**
 
-We built WonderLantern's Z50 II machine on macOS and verified its identity through QEMU's control interface. Startup stops when the board asks for the original body microcontroller image. **We have not booted the original camera menus locally.**
+We built WonderLantern QEMU 10.2.4 on Apple Silicon and Ubuntu ARM64. Both hosts reach the same first prerequisite, the EX body controller image. **We have not opened the original menus locally.** A separate A53 diagnostic read our generated settings successfully.
 
-| What runs | What it shows |
+[Documentation](docs/README.md) · [All research phases](docs/PHASES.md) · [Contribute](CONTRIBUTING.md) · [Privacy](docs/PRIVACY.md)
+
+| Goal | Where to start |
 | --- | --- |
-| [Mac build and host checks](docs/Z502-MAC.md) | QEMU 10.2.4 recognizes the Z50 II C1.03 machine. Anyone with the build prerequisites can reproduce the missing-image diagnostic without camera data. |
-| [Z50 II GPL Linux](docs/phases/23-boards.md) | A test shell ran with three candidate device trees on a separate lab machine. |
-| [Lab display](docs/phases/26-qemu.md#who-drew-the-lab-menu) | The interactive menu came from a test application. The original menu results belong to the upstream team. |
+| Understand the current blocker | [C1.03 programs, settings and Linux](docs/phases/26-inputs.md) |
+| Run a check with Python alone | [Generate synthetic settings](docs/phases/26-m2-settings.md) or [run the unit tests](#2-run-the-tests) |
+| Build QEMU | [Ubuntu ARM64](docs/Z502-UBUNTU.md) or [Apple Silicon](docs/Z502-MAC.md) |
+| Compare earlier board experiments | [Mac machine selection](docs/phases/26-qemu.md) and [BCLWC five-core diagnostics](docs/phases/26b-bclwc-reset.md) |
+| Explore exposure and color | [CineScope](docs/phases/15-monitor.md) and the [browser simulator](#1-try-the-simulator) |
 
-The goal is to understand how the Z50 II handles monitoring, exposure and video. This independent project provides no firmware update. The earlier browser simulator remains available for demonstration.
-
-[Research reports](docs/PHASES.md) · [How to contribute](CONTRIBUTING.md) · [QEMU experiments](docs/QEMU.md) · [Privacy](docs/PRIVACY.md) · [Earlier simulator](#1-try-the-simulator)
+This independent project studies monitoring, exposure and video. It provides no camera update. Keep the camera disconnected during testing.
 
 ## Help with the research
 
-Start with the [contribution guide](CONTRIBUTING.md) or browse the [26 phases and two follow-up studies](docs/PHASES.md). Each report ends with a task and a way to check the result. No camera or firmware is needed.
+Start with the [contribution guide](CONTRIBUTING.md) or browse the [phase index](docs/PHASES.md). The unit tests use generated data. The native M2 comparison requires a lab with its own verified inputs.
 
-- **Current priority** · [Reproduce the C1.03 Mac build or document a public test that needs no private camera data](docs/phases/26-qemu.md#open-task).
+- **Current priority** · [Compare the native menu with original and generated settings while keeping virtual NAND fixed](docs/phases/26-m2-settings.md).
 - **Python** · [Check how small highlights survive preview scaling](docs/phases/09-peaks.md) or [test audio drift](docs/phases/11-reset.md).
 - **Color and display** · [Validate the DCTL on a CPU](docs/phases/05-color.md) or [test waveform independence](docs/phases/12-interface.md).
 - **External recording** · [Compare six Nikon video menus and test ProRes 422 HQ with synthetic 4:2:2](docs/phases/14c-video.md).
@@ -66,7 +68,7 @@ The menu also includes framing guides and anamorphic desqueeze. The SIM indicato
 
 ## 2. Run the tests
 
-From the repository root, run the 51 unit tests with Python 3.10 or later. Eight cover the Phase 26 comparison and host checks. The others cover video, timing, startup, profiles and the file monitor. No camera, compiler or emulator is required.
+From the repository root, run the 53 unit tests with Python 3.10 or later. Ten cover Phase 26, including the synthetic settings layout and overwrite protection. The others cover video, timing, startup, profiles and the file monitor. No camera, compiler or emulator is required.
 
 ```sh
 python3 -B -m unittest discover -s scripts -p 'test_*.py' -v

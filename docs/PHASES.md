@@ -36,6 +36,7 @@ Start with [Phase 26](phases/26-qemu.md) for the C1.03 machine and the [Mac buil
 | [24. IPCU](phases/24-ipcu.md) | Compared device registration, channel selection and close. | Eight receive interrupts registered without a message transfer. |
 | [25. Dependency controls and color](phases/25-controls.md) | Varied memory declarations and compared color labels across six clips. | Channel registration survived the changes. Generic color fields did not distinguish the profiles. |
 | [26. Z50 II on Apple Silicon](phases/26-qemu.md) | Integrated the upstream C1.03 model, checked host devices and isolated the lab menu. | Board initialization stops at the missing MCU image before guest execution. |
+| [26B. BCLWC reset and integration](phases/26b-bclwc-reset.md) | Isolated early SPI/DMA stall in five cold-boot cases, checked M4 warm reset, unified 5-core boot and populated HPNFC NAND cross-read. | Diagnostic guests and GPL Linux only; stock `EG`/`EX` handshake and menus remain untested. |
 
 ## Open questions
 
